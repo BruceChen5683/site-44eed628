@@ -1,3 +1,4 @@
+import {siteConfig} from '@/lib/site-config';
 import { HeroTool, Section, Points } from '@/components/Layout';
 import { SiteHeader,SiteFooter } from '@/components/site/SiteChrome';
 import { uiStringsFor } from '@/lib/ui-strings';
@@ -6,11 +7,11 @@ import QuarterCheck from './QuarterCheck';
 
 export default function HomePage(){
  const t=uiStringsFor('zh');
- return <><SiteHeader path="/"/><main id="main" className="home">
+ return <><SiteHeader config={siteConfig}/><main id="main" className="home">
  <HeroTool title={copy.h1} intro={copy.heroText}><QuarterCheck t={t}/></HeroTool>
  {copy.sections.map(s=>s.id==='next-check'?<Section key={s.id} id={s.id} title={s.title} className="return"><a className="ss-primary" href="#tool">{t.check}</a></Section>:
  <Section key={s.id} id={s.id==='tool'?'instructions':s.id} title={s.steps?t.more:s.title} lead={s.body} className={s.id==='scope-and-sources'?'tint':'white'}>
  <Points ordered={!!s.steps} items={(s.steps||s.items||[]).map(i=>({title:i.title,text:i.body}))}/>
  </Section>)}
- </main><SiteFooter/></>;
+ </main><SiteFooter config={siteConfig}/></>;
 }

@@ -103,11 +103,11 @@
   {
     "path": "/privacy/",
     "contentKey": "privacy",
-    "title": "金税四期 中小商户报税助手｜隐私说明",
-    "description": "了解免费清单在哪处理、留言用于什么，以及如何提出个人信息请求。",
+    "title": "隐私政策 — 金税四期 中小商户报税助手",
+    "description": "金税四期 中小商户报税助手 的隐私政策：数据实践、承诺与联系方式。",
     "index": false,
     "canonical": "/privacy/",
-    "navLabel": "隐私说明",
+    "navLabel": "隐私政策",
     "role": "legal",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
@@ -131,11 +131,11 @@
   {
     "path": "/terms/",
     "contentKey": "terms",
-    "title": "金税四期 中小商户报税助手｜使用条款",
-    "description": "了解申报准备清单的适用范围、使用限制和订阅条款。",
+    "title": "服务条款 — 金税四期 中小商户报税助手",
+    "description": "金税四期 中小商户报税助手 的服务条款：数据实践、承诺与联系方式。",
     "index": false,
     "canonical": "/terms/",
-    "navLabel": "使用条款",
+    "navLabel": "服务条款",
     "role": "legal",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
@@ -159,11 +159,11 @@
   {
     "path": "/pricing/",
     "contentKey": "pricing",
-    "title": "金税四期 中小商户报税助手｜定价",
-    "description": "比较免费使用、留档版和交接版，查看月付与年付实付金额及各方案的清单权益。",
+    "title": "定价",
+    "description": "查看免费核对和打印功能，比较留档版和交接版计划开放的权益与价格。",
     "index": false,
-    "canonical": "/https://site.example/pricing/",
-    "navLabel": "金税四期 中小商户报税助手｜定价",
+    "canonical": "/pricing/",
+    "navLabel": "定价",
     "routeArchetype": "pricing",
     "indexPolicy": "noindex",
     "routeCompositionRequired": true,
@@ -187,11 +187,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "金税四期 中小商户报税助手｜浏览器存储说明",
-    "description": "了解免费清单如何在浏览器内核对，以及清理网站数据前该保留什么。",
+    "title": "Cookie 政策 — 金税四期 中小商户报税助手",
+    "description": "金税四期 中小商户报税助手 的Cookie 政策：数据实践、承诺与联系方式。",
     "index": false,
-    "canonical": "/https://site.example/cookies/",
-    "navLabel": "金税四期 中小商户报税助手｜浏览器存储说明",
+    "canonical": "/cookies/",
+    "navLabel": "Cookie 政策 — 金税四期 中小商户报税助手",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
     "routeCompositionRequired": true,
@@ -214,11 +214,11 @@
   {
     "path": "/refund/",
     "contentKey": "refund",
-    "title": "金税四期 中小商户报税助手｜退款说明",
-    "description": "区分订阅退款与税款退付，了解遇到重复扣款或付费权益未交付时该提供哪些订单信息。",
+    "title": "退款政策 — 金税四期 中小商户报税助手",
+    "description": "金税四期 中小商户报税助手 的退款政策：数据实践、承诺与联系方式。",
     "index": false,
-    "canonical": "/https://site.example/refund/",
-    "navLabel": "金税四期 中小商户报税助手｜退款说明",
+    "canonical": "/refund/",
+    "navLabel": "退款政策 — 金税四期 中小商户报税助手",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
     "routeCompositionRequired": true,
@@ -811,7 +811,7 @@
         "href": "/pricing/"
       },
       {
-        "label": "退款说明",
+        "label": "退款政策",
         "href": "/refund/"
       }
     ]
@@ -820,15 +820,15 @@
     "title": "使用说明",
     "links": [
       {
-        "label": "隐私说明",
+        "label": "隐私政策",
         "href": "/privacy/"
       },
       {
-        "label": "使用条款",
+        "label": "服务条款",
         "href": "/terms/"
       },
       {
-        "label": "浏览器存储说明",
+        "label": "Cookie 政策",
         "href": "/cookies/"
       }
     ]

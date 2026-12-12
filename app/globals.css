@@ -82,3 +82,7 @@ main .ss-faq-item:hover,main .ss-faq-item[open]{background:var(--surface-alt)}
 @media(max-width:1200px){.brief{display:block;pointer-events:none;position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:16px}.brief+select{color:transparent}.brief+select option{color:var(--text)}.scene-detail{display:block;font-size:15px}}
 @media(min-width:1100px){.ss-tool:has(.answer) .scope{gap:14px}.answer{gap:9px;padding:20px}.groups [data-group]{padding:8px 12px}}
 @media(prefers-reduced-motion:no-preference){.answer{animation:unfold .22s ease-out}@keyframes unfold{from{opacity:0;transform:translateY(8px)}}}
+.review-scope {display:grid;gap:8px;justify-items:start}
+.edit-scope {min-height:44px;color:inherit;background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.edit-scope:hover,.edit-scope:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.edit-scope:active {transform:translateY(2px)}

@@ -16,11 +16,30 @@ async function contact(db,req,data,env){
  db.prepare('SELECT sent FROM contact_limits WHERE sender=? AND fingerprint=? AND sent>?').bind(sender,mark,now-60000)]);
  return results[3].results.length?reply({ok:true}):fail('rate_limited',429);
 }
-async function events(db,{name,path,props}){
+async function events(db,{name,path,props},req,env){
  if(typeof name!=='string'||!/^(page_view|pageview|click|task_start|task_complete|task_error|cta_click|price_view|export|download|paywall_shown|first_paid_use|form_submit|tool_use)$/.test(name))return fail('invalid_event');
  const clean={};
  for(const [k,v] of Object.entries(props||{}))if(/^(retry|probe|test|operation|capability|tool|reason|code|error|offer|moment|variant|experiment|product|plan|where|format|target|action|tier|funnel|source|duration_ms)$/.test(k)&&(['number','boolean'].includes(typeof v)||typeof v==='string'&&/^[\w.:/-]{1,96}$/.test(v)))clean[k]=v;
- await db.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind(crypto.randomUUID(),name,typeof path==='string'&&/^\/(?:[a-z-]+\/)?$/.test(path)?path:'/',JSON.stringify(clean),new Date().toISOString(),'').run();
+ if(name==='page_view'&&props?.entrance===true){
+   clean.entrance=true;
+   for(const key of ['referrer','utm_source']){
+     const value=props[key];
+     if(typeof value==='string'&&/^[a-z0-9._-]{1,120}$/i.test(value))clean[key]=value;
+   }
+ }
+ const now=Date.now(), minute=Math.floor(now/60000);
+ // Abuse protection is separate from event storage and expires every minute.
+ const visitor=(env.SHIPSITE_ENVIRONMENT==='preview'&&req.headers.get('x-shipsite-qa-visit'))||req.headers.get('cf-connecting-ip')||'local';
+ const bucket=await hash(`${minute}:${visitor}`);
+ const id='evt_'+crypto.randomUUID().replaceAll('-','').slice(0,16);
+ const page=typeof path==='string'&&/^\/(?:[a-z-]+\/)?$/.test(path)?path:'/';
+ const results=await db.batch([
+   db.prepare('DELETE FROM event_limits WHERE minute<?').bind(minute),
+   db.prepare('INSERT INTO event_limits(bucket,minute,hits) VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1').bind(bucket,minute),
+   db.prepare('DELETE FROM shipsite_events WHERE occurred_at<?').bind(new Date(now-90*86400000).toISOString()),
+   db.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) SELECT ?,?,?,?,?,? FROM event_limits WHERE bucket=? AND hits<=240').bind(id,name,page,JSON.stringify(clean),new Date(now).toISOString(),'',bucket)
+ ]);
+ if(!results[3].meta.changes)return fail('rate_limited',429);
  return reply({ok:true});
 }
 export async function api(req,env){
@@ -32,16 +51,26 @@ export async function api(req,env){
  const text=await req.text();if(text.length>16384)return fail('payload_too_large',413);
  let data;try{data=JSON.parse(text)}catch{return fail('invalid_message')}
  if(!data||typeof data!=='object')return fail('invalid_message');
- return path.endsWith('/events')?events(env.DB,data):contact(env.DB,req,data,env);
+ return path.endsWith('/events')?events(env.DB,data,req,env):contact(env.DB,req,data,env);
  }
  // Free-first launch: no identity, billing provider or authenticated records.
- if(path==='/api/auth/config')return reply({enabled:false,google:false});
- if(path==='/api/auth/me')return reply({user:null,authenticated:false,plan:'free'});
+ const go=to=>Response.redirect(origin+to,302);
+ if(path==='/api/auth/config')return reply({sign_in_ready:false});
+ if(path==='/api/auth/me')return reply({user:null});
  if(path==='/api/auth/logout'&&req.method==='POST')return reply({ok:true});
+ if(path==='/api/auth/google/callback'||path==='/api/auth/google/start'&&req.headers.get('Accept')?.includes('text/html'))return go('/?sign_in=google_auth_not_configured');
+ if(path==='/api/auth/google/start')return fail('google_auth_not_configured',409);
  if(path==='/api/pay/status')return reply({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test',project:env.SHIPSITE_PROJECT_ID,products:[]});
- if(path==='/api/pay/plan')return reply({plan:'free',active:false});
- if(/^\/api\/(auth\/google\/(start|callback)|pay\/(portal|return|checkout))$/.test(path))return req.headers.get('Accept')?.includes('text/html')?Response.redirect(origin+'/pricing/',303):fail('api_key_missing',503);
- if(path==='/api/pay/webhook')return fail('api_key_missing',503);
- if(path.startsWith('/api/checklists'))return fail('unauthorized',401);
+ if(path==='/api/pay/plan')return reply({tier:'free',limits:{active_checklists:1,saved_checklists:0,archive_uses_per_month:0,handoff_exports_per_month:0},used:{archive:0,handoff:0,saved:0},remaining:{archive:0,handoff:0,saved:0},reset_at:null,expires_at:null,order:null});
+ if(path==='/api/pay/checkout'){
+   const q=new URL(req.url).searchParams;
+   const tier=q.get('tier')||q.get('plan');
+   if(!/^(archive|handoff)(-y)?$/.test(tier))return go('/pricing/');
+   return go('/api/auth/google/start?return_to='+encodeURIComponent(path+'?tier='+tier));
+ }
+ if(path==='/api/pay/portal')return go('/pricing/?portal=buyer_not_found');
+ if(path==='/api/pay/return')return go('/?payment=order_unavailable');
+ if(path==='/api/pay/webhook')return fail('waffo_not_connected',503);
+ if(path.startsWith('/api/checklists'))return fail('sign_in_required',401);
  return fail('not_found',404);
 }

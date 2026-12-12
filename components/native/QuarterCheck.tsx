@@ -63,14 +63,18 @@ export default function QuarterCheck({t}:{t:UiStrings}){
  const groups=[['ready',t.ready,all.filter(k=>inventory[k]==='done')],['missing',t.missingItems,all.filter(k=>inventory[k]==='applies')],['pending',t.pending,all.filter(k=>inventory[k]==='unknown')],['excluded',t.excludedTitle,all.filter(k=>inventory[k]==='excluded')]] as const;
  const form=<div className="ss-stack gap-group scope">
   <h2 className="text-lead">{t.heading}</h2>
-  <Fields>{fields.map(key=><Field key={key} label={t[key]} htmlFor={key}>
+  {review && matched ? <div className="review-scope">
+    <p>{label('region',values.region)}　{label('period',values.period)}</p>
+    <p>{label('scene',values.scene)}</p>
+    <button type="button" className="edit-scope" onClick={()=>{setReview(false);requestAnimationFrame(()=>document.getElementById('period')?.focus())}}>{t.editScope}</button>
+  </div> : <Fields>{fields.map(key=><Field key={key} label={t[key]} htmlFor={key}>
     <div className="picker">{key==='scene' && values.scene==='regular' && <span className="brief" aria-hidden="true">{t.shortScene}</span>}<select id={key} name={key} data-tool-input={key} data-input={key} required value={values[key]} aria-invalid={invalid && missing===key} onChange={e=>reset({...values,[key]:e.target.value})}>
-    <option value="">{t.select}{t[key]}</option>{choices[key].map(val=><option key={val} value={val}>{label(key,val)}</option>)}
+    <option value="" disabled>{t.select}{t[key]}</option>{choices[key].map(val=><option key={val} value={val}>{label(key,val)}</option>)}
     </select><Arrow/></div>
     {key==='scene' && values.scene && <p className="scene-detail">{label(key,values.scene)}</p>}
     {invalid && missing===key && <p role="alert">{t.missing}{t[key]}</p>}
-   </Field>)}</Fields>
-   {!review && <PrimaryAction data-tool-run="quarter-check" data-action="run" aria-disabled={!!missing} onClick={start} hint={result?undefined:t.hint}>{failure?t.retry:missing?t.missing+t[missing]:result&&!matched?t.viewScope:t.check}</PrimaryAction>}
+   </Field>)}</Fields>}
+   {!review && <PrimaryAction data-jtbd-action="quarter-check" data-tool-run="quarter-check" data-action="run" aria-disabled={!!missing} onClick={start} hint={result?undefined:t.hint}>{failure?t.retry:missing?t.missing+t[missing]:result&&!matched?t.viewScope:t.check}</PrimaryAction>}
    {failure && <div role="alert">{t.error}<Sources t={t}/></div>}
    {matched && <fieldset className="inventory" onChange={()=>setReview(true)}><legend>{t.materials}</legend>
     {main.map(key=><label key={key}><input type="checkbox" data-item={key} checked={inventory[key]==='done'} onChange={e=>setInventory({...inventory,[key]:e.target.checked?'done':'applies'})}/>{t[key]}</label>)}
