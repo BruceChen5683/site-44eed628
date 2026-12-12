@@ -1,33 +1,45 @@
 {
-  "title": "金税四期 中小商户报税助手｜隐私说明",
-  "description": "了解免费清单在哪处理、留言用于什么，以及如何提出个人信息请求。",
-  "h1": "隐私说明",
-  "heroText": "本说明区分免费核对、站内留言和订阅付款三种情形。",
+  "title": "隐私政策 — 金税四期 中小商户报税助手",
+  "description": "金税四期 中小商户报税助手 的隐私政策：数据实践、承诺与联系方式。",
+  "h1": "隐私政策",
+  "heroText": "本页说明 金税四期 中小商户报税助手 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
   "ctas": [],
   "sections": [
     {
-      "id": "local",
-      "title": "免费清单",
-      "body": "[免费申报准备清单](/)在浏览器匹配版本和整理勾选状态，不需要上传票据或账簿。打印时，请自行保管纸质或电子副本。"
+      "id": "data-categories",
+      "title": "我们收集哪些数据",
+      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser；法律依据：contract）；Account email（来源：the visitor, at sign-in；用途：sign-in, purchases and the receipts and notices that go with them；保留：while the account is open, then deleted on request；处理方：the site's sign-in provider；法律依据：contract）；Payment details（来源：the visitor, at checkout；用途：to take payment；保留：held by the payment provider, never by this site；处理方：the hosted payment provider；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "support-data",
-      "title": "留言资料",
-      "body": "表单中的留言和回复方式用于处理该次请求。需要查询、更正或删除所留资料，可通过[站内联系表单](/contact/)说明请求。"
+      "id": "processors",
+      "title": "数据处理方",
+      "body": "处理这些数据的一方：the visitor's own browser：What a visitor gives the tool (files, text, settings)；the site's sign-in provider：Account email；the hosted payment provider：Payment details。除此之外，数据不会提供给其他任何一方。"
     },
     {
-      "id": "payment-data",
-      "title": "付款资料",
-      "body": "请在结账页面填写付款所需信息，不要通过留言发送卡号或验证码。付款前可查看结账服务提供的隐私说明。"
+      "id": "retention",
+      "title": "数据保留",
+      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it；Account email：while the account is open, then deleted on request；Payment details：held by the payment provider, never by this site。期限届满后数据会被删除。"
+    },
+    {
+      "id": "rights-contact",
+      "title": "你的权利",
+      "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。"
+    },
+    {
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
+    },
+    {
+      "id": "your-files",
+      "title": "你的文件",
+      "body": "在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "隐私说明",
-    "author": {
-      "@type": "Organization",
-      "name": "金税四期 中小商户报税助手"
-    }
+    "@type": "WebPage",
+    "name": "隐私政策",
+    "dateModified": "2026-12-12"
   }
 }
