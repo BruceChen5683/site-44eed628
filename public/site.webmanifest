@@ -1,0 +1,16 @@
+{
+  "name": "金税四期 中小商户报税助手",
+  "short_name": "金税四期 中小商户报税助手",
+  "description": "核对上海小规模纳税人常规增值税及附加税费申报准备，区分已备好、待补和待确认事项。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffda43",
+  "theme_color": "#ffda43",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

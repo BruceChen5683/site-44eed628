@@ -1,0 +1,183 @@
+{
+  "title": "金税四期 中小商户报税助手｜定价",
+  "description": "比较免费使用、留档版和交接版，查看月付与年付实付金额及各方案的清单权益。",
+  "h1": "定价",
+  "heroText": "当期核对选免费；要留存往期清单，或把准备进度交给会计，按实际需要选订阅。",
+  "ctas": [
+    {
+      "label": "获取免费清单",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "订阅留档版（月付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "archive"
+    },
+    {
+      "label": "订阅留档版（年付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "archive-annual"
+    },
+    {
+      "label": "订阅交接版（月付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "handoff"
+    },
+    {
+      "label": "订阅交接版（年付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "handoff-annual"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "选择方案",
+      "body": "金额以美元计。",
+      "items": [
+        {
+          "title": "免费版",
+          "body": "$0。核对当期材料，打印当前结果。"
+        },
+        {
+          "title": "留档版",
+          "body": "$4.99／月。推荐给自己保管各期准备记录的商户。"
+        },
+        {
+          "title": "留档版",
+          "body": "约 $4.16／月，年付实收 $49.90，比逐月付一年省约 17%。"
+        },
+        {
+          "title": "交接版",
+          "body": "$8.99／月。适合需要和会计交接、比较清单差异的商户。"
+        },
+        {
+          "title": "交接版",
+          "body": "约 $7.49／月，年付实收 $89.90，比逐月付一年省约 17%。"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "权益对照",
+      "body": "同一方案的月付与年付权益相同。",
+      "table": {
+        "columns": [
+          "权益",
+          "免费版",
+          "留档版",
+          "交接版"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "每月用量",
+              "不适用",
+              "12 次",
+              "36 次"
+            ]
+          },
+          {
+            "cells": [
+              "每月留档次数",
+              "不提供",
+              "12 次",
+              "36 次"
+            ]
+          },
+          {
+            "cells": [
+              "可保存的清单数",
+              "不提供",
+              "24 份",
+              "72 份"
+            ]
+          },
+          {
+            "cells": [
+              "交接导出",
+              "不提供",
+              "每月 0 次",
+              "支持"
+            ]
+          },
+          {
+            "cells": [
+              "每月清单比较",
+              "不提供",
+              "不提供",
+              "24 次"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "checkout-note",
+      "title": "结账前确认",
+      "body": "核对方案与本次应付金额。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "订阅多久扣一次款？",
+      "answer": "按所选周期计费：月付按月，年付按年。"
+    },
+    {
+      "question": "不想继续订阅怎么办？",
+      "answer": "请在下次扣款前取消续订。找不到取消入口，可通过[账单联系表单](/contact/)提供订单编号。"
+    },
+    {
+      "question": "已付款可以申请退款吗？",
+      "answer": "可以提出申请。若未能交付购买时承诺的服务，将退款。申请方式见[退款说明](/refund/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://site.example/pricing/",
+        "name": "定价"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "订阅多久扣一次款？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "按所选周期计费：月付按月，年付按年。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "不想继续订阅怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "请在下次扣款前取消续订。找不到取消入口，可通过账单联系表单提供订单编号。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "已付款可以申请退款吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以提出申请。若未能交付购买时承诺的服务，将退款。申请方式见退款说明。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

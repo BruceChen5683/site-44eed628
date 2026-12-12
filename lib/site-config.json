@@ -1,0 +1,838 @@
+{
+  "title": "金税四期 中小商户报税助手",
+  "description": "核对上海小规模纳税人常规增值税及附加税费申报准备，区分已备好、待补和待确认事项。",
+  "brandName": "金税四期 中小商户报税助手",
+  "domain": "site-44eed628.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "金税四期 中小商户报税助手｜上海免费申报准备清单",
+    "description": "金税四期 中小商户报税助手提供上海小规模纳税人增值税及附加税费免费申报准备清单，分清缺项和疑项。",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "申报准备清单",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "94e4a1abc85b5eec240855f804df75241d4bb2544c75f0476f568ea0fef72355",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:f6c9a4c32f09dd0597172f91a27bc4b142fb788cc0e6ad8244106d2573e863a4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "金税四期 中小商户报税助手｜清单依据与编审",
+    "description": "了解上海商户申报准备清单的取材、版本维护、结果生成和纠错办法。",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "清单依据",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "31f0dadc4cf3a723b3f431fb2c6b6975c53b7f1fcedf201a2c8f505ddb216d01",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:dc11558c3f2f0ae0a7defd9a99008f5819d6bc929d2ec2830b03010ce6a3a19f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "金税四期 中小商户报税助手｜联系本站",
+    "description": "通过站内表单反馈清单错漏、订阅账单问题或个人信息请求。",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "联系本站",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8e63cfa1af52ec286ff8918ca2a50bd81490f85486a24ce5975b4f21f3be1d25",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0890fcde2194a0b7e84722b174c709230b59fd59072b43ac8bf0417f8b25cac7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "金税四期 中小商户报税助手｜隐私说明",
+    "description": "了解免费清单在哪处理、留言用于什么，以及如何提出个人信息请求。",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "隐私说明",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "bee3a2fa4b9d6287d1acf65994f45551e0c0df449c242d1674cdb6eef23a84a4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9a3f4b3bc186eb51fb89db6a836cc4f003030f4d909c09d85f094af579da4eed",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "金税四期 中小商户报税助手｜使用条款",
+    "description": "了解申报准备清单的适用范围、使用限制和订阅条款。",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "使用条款",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cde13ecfefb5804e01cda96464deebc136b572c6262a703c5454507ba7f3946e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c87ef4ad9d85d1b925047ff51f5cc69d512660373ee45156e74e424035f4f449",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "金税四期 中小商户报税助手｜定价",
+    "description": "比较免费使用、留档版和交接版，查看月付与年付实付金额及各方案的清单权益。",
+    "index": false,
+    "canonical": "/https://site.example/pricing/",
+    "navLabel": "金税四期 中小商户报税助手｜定价",
+    "routeArchetype": "pricing",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b86d09ca772b68832653882e9766d85847a7ebe85256646fa902e55527ca90d5",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:718e111921795b90b77a749cb15fcdcd3858a11cb2b895d185e63118a3e7eabf",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "金税四期 中小商户报税助手｜浏览器存储说明",
+    "description": "了解免费清单如何在浏览器内核对，以及清理网站数据前该保留什么。",
+    "index": false,
+    "canonical": "/https://site.example/cookies/",
+    "navLabel": "金税四期 中小商户报税助手｜浏览器存储说明",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3bea49d4fcaafa5ac43409dbdeb6a3090f09151e8f0e5aa4237424912f4c235e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:23b78e6830894fc09a11ed92a74ca54ea3ded0ee11ac2b1ad17fab8319168ee5",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "金税四期 中小商户报税助手｜退款说明",
+    "description": "区分订阅退款与税款退付，了解遇到重复扣款或付费权益未交付时该提供哪些订单信息。",
+    "index": false,
+    "canonical": "/https://site.example/refund/",
+    "navLabel": "金税四期 中小商户报税助手｜退款说明",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e32dfccbe0017c1c8f569132804d9b2b901ecb7700588116356c1d01d8989016",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ea92300e3112e7f83d76a79956821654d8de91db611be4e85dbafc5d074ae0fb",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  }
+],
+  "nav": [
+  {
+    "label": "申报准备清单",
+    "href": "/"
+  },
+  {
+    "label": "定价",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#ffda43",
+  "surface": "#ffffff",
+  "text": "#142e25",
+  "accent": "#00503c",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "替换外层动画，使用 [data-state=result] [data-group]animation:arrive 1"
+  ],
+  "typeScale": 1.32,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#ffda43",
+    "surface": "#ffffff",
+    "text": "#142e25",
+    "accent": "#00503c",
+    "secondary": "#fff3b8",
+    "gradient": {
+      "angle": 180,
+      "from": "#e0c942",
+      "to": "#b3b141"
+    },
+    "font": "'Microsoft YaHei', sans-serif",
+    "headingFont": "'Microsoft YaHei', sans-serif"
+  },
+  "variantDefaults": {},
+  "aestheticDirection": "季末分拣",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.05,
+      "section": 1
+    },
+    "textureOpacity": 0
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "本期还有哪些材料要问清？",
+    "lede": "勾出已备材料，分清缺项和疑项。"
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "季末三道分拣索引，勾选即换组",
+            "source": "tool",
+            "capability": "quarter-check"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "source": "tool"
+      },
+      {
+        "type": "prose",
+        "source": "scope-and-sources"
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "media",
+            "source": "reading-the-result"
+          },
+          {
+            "type": "prose",
+            "source": "reading-the-result"
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "source": "next-check"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "compare",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "checkout-note"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "站内留言表单和发送状态",
+          "source": "messages"
+        },
+        {
+          "type": "prose",
+          "source": "tax-questions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "review"
+        },
+        {
+          "type": "steps",
+          "source": "method"
+        },
+        {
+          "type": "prose",
+          "source": "boundary"
+        },
+        {
+          "type": "actions",
+          "source": "operator"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "prose",
+          "source": "filing"
+        },
+        {
+          "type": "prose",
+          "source": "subscription"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "local"
+        },
+        {
+          "type": "prose",
+          "source": "support-data"
+        },
+        {
+          "type": "prose",
+          "source": "payment-data"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "local-check"
+        },
+        {
+          "type": "prose",
+          "source": "browser-settings"
+        },
+        {
+          "type": "prose",
+          "source": "other-services"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "delivery"
+        },
+        {
+          "type": "actions",
+          "source": "request"
+        },
+        {
+          "type": "prose",
+          "source": "renewal"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "季末三道分拣索引，勾选即换组",
+              "source": "tool",
+              "capability": "quarter-check"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "tool"
+        },
+        {
+          "type": "prose",
+          "source": "scope-and-sources"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "media",
+              "source": "reading-the-result"
+            },
+            {
+              "type": "prose",
+              "source": "reading-the-result"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "source": "next-check"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "quarter-check",
+    "title": "申报准备清单",
+    "jtbd": "根据访客选择的地区、税款所属期、申报场景及已有材料勾选，在浏览器匹配官方来源标注的清单版本，将适用条目实时分为已备好、待补和待确认并给出核实去向，允许打印当前结果，不覆盖时仅显示原因和官方出处。",
+    "inputs": [
+      {
+        "id": "period",
+        "kind": "select",
+        "label": "税款所属期",
+        "required": true,
+        "options": [
+          {
+            "value": "24a",
+            "label": "2024 年第一季度"
+          },
+          {
+            "value": "24b",
+            "label": "2024 年第二季度"
+          },
+          {
+            "value": "24c",
+            "label": "2024 年第三季度"
+          },
+          {
+            "value": "24d",
+            "label": "2024 年第四季度"
+          },
+          {
+            "value": "27a",
+            "label": "2027 年第一季度"
+          },
+          {
+            "value": "27b",
+            "label": "2027 年第二季度"
+          },
+          {
+            "value": "27c",
+            "label": "2027 年第三季度"
+          },
+          {
+            "value": "27d",
+            "label": "2027 年第四季度"
+          },
+          {
+            "value": "other",
+            "label": "其他月份或季度"
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "kind": "select",
+        "label": "申报地区",
+        "required": true,
+        "options": [
+          {
+            "value": "sh",
+            "label": "上海"
+          },
+          {
+            "value": "other",
+            "label": "其他地区"
+          }
+        ]
+      },
+      {
+        "id": "scene",
+        "kind": "select",
+        "label": "申报场景",
+        "required": true,
+        "options": [
+          {
+            "value": "regular",
+            "label": "小规模纳税人增值税按季常规申报（已确认适用新表）"
+          },
+          {
+            "value": "unknown",
+            "label": "纳税人类别或适用申报表不确定"
+          },
+          {
+            "value": "other",
+            "label": "其他申报场景"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "本期核对结果",
+      "description": "范围匹配后显示版本、核验日期、官方出处、条件与去向。业务信息复选框[data-item=business]切换归组，每组以[data-group=ready]等标识。未知条件列待确认。打印当前结果。未覆盖只列原因和出处。"
+    },
+    "acceptance": [
+      {
+        "id": "check",
+        "given": {
+          "period": "27b",
+          "region": "sh",
+          "scene": "regular"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "已备好"
+          },
+          {
+            "kind": "contains",
+            "value": "待确认"
+          },
+          {
+            "kind": "contains",
+            "value": "主管税务机关"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "[data-item=business]"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-group=ready]",
+            "contains": "业务信息"
+          }
+        ]
+      },
+      {
+        "id": "outside",
+        "given": {
+          "period": "27b",
+          "region": "other",
+          "scene": "regular"
+        },
+        "expect": [
+          {
+            "kind": "not-contains",
+            "value": "已备好"
+          },
+          {
+            "kind": "contains",
+            "value": "公告"
+          }
+        ],
+        "actions": [
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "上海"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "本地静态规则，不上传勾选。"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["根据访客选择的地区、税款所属期、申报场景及已有材料勾选，在浏览器匹配官方来源标注的清单版本，将适用条目实时分为已备好、待补和待确认并给出核实去向，允许打印当前结果，不覆盖时仅显示原因和官方出处。"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "65851ccdd462f1df56238e4a47e146da903a896b5ae1c7c6aad8c7cc518d8612",
+  "assetPlan": [],
+  "recipeCss": ":root{--background:#ffda43;--surface:#fff;--surface-alt:#fff3b8;--text:#142e25;--accent:#00503c;--on-accent:#fff;--line:#52675e;--radius:12px}body{background:var(--background);color:var(--text);font-family:'Microsoft YaHei',sans-serif;line-height:1.8;overflow-wrap:anywhere}a{color:var(--accent);text-underline-offset:.22em}.ss-tool{background:white;border-radius:var(--radius)}select,input,textarea,.ss-secondary{background:white;color:var(--text);border:2px solid var(--line);border-radius:6px;accent-color:var(--accent)}select{appearance:none}select:hover,input:hover,textarea:hover,.ss-secondary:hover,label:has(input[type=checkbox]):hover{background:#fff3b8;border-color:var(--accent)}label:has(input[type=checkbox]:checked){color:#00503c;font-weight:700}select:active,label:has(input[type=checkbox]):active{background:#ffda43}.ss-primary{background:var(--accent);color:white;border-radius:6px}.ss-primary:hover{background:#003b2c}.ss-primary:active,.ss-secondary:active{background:#00291f;color:white}:focus-visible{outline:3px solid #142e25;outline-offset:3px}:disabled,[aria-disabled=true]{background:#c3d4cd;color:#304b41}[data-state=result] [data-group],[data-state=success] [data-group]{animation:arrive 180ms ease-out both}@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "quarter-check"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": [],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "核对",
+    "links": [
+      {
+        "label": "申报准备清单",
+        "href": "/"
+      },
+      {
+        "label": "清单依据",
+        "href": "/about/"
+      },
+      {
+        "label": "联系本站",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "订阅",
+    "links": [
+      {
+        "label": "定价",
+        "href": "/pricing/"
+      },
+      {
+        "label": "退款说明",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "使用说明",
+    "links": [
+      {
+        "label": "隐私说明",
+        "href": "/privacy/"
+      },
+      {
+        "label": "使用条款",
+        "href": "/terms/"
+      },
+      {
+        "label": "浏览器存储说明",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "本站独立运营，与税务机关无隶属关系。准备清单不代替正式申报。"
+}
