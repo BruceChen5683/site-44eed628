@@ -7,7 +7,13 @@ import {desk} from '@/lib/ui-strings';
 export default function PricingPage(){return <><SiteHeader config={siteConfig}/><main id="main">
  <Section title={c.h1} level={1} lead={c.heroText}/>
  {c.sections.map(s=><Section key={s.id} id={s.id} title={s.title} lead={s.body} className={s.table?'tint':'white'}>
- {s.items&&<Plans periods={{month:desk.month,year:desk.year}}>{s.items.map((i,n)=><article className="ss-plan offer" key={i.title+n} data-billing={n?(i.body.includes('年付')?'year':'month'):undefined}><h3>{i.title}</h3><p>{i.body}</p>{n?<strong>{desk.soon}</strong>:<a className="ss-primary" href="/#tool">{desk.free}</a>}</article>)}</Plans>}
+ {s.items&&<Plans periods={{month:desk.month,year:desk.year}}>{s.items.map(i=>(
+   <article className="ss-plan offer" key={i.title}>
+    <h3>{i.title}</h3>
+    <p>{'month' in i && <><span data-billing="month">{i.month}</span><span data-billing="year">{i.year}</span></>}{i.body}</p>
+    {'month' in i ? <strong>{desk.soon}</strong> : <a className="ss-primary" href="/#tool">{desk.free}</a>}
+   </article>
+ ))}</Plans>}
  {s.table&&<div className="ss-scroll"><table className="benefits"><thead><tr>{s.table.columns.map(col=><th key={col} scope="col">{col}</th>)}</tr></thead><tbody>{s.table.rows.map((row,j)=><tr key={j}>{row.cells.map((cell,k)=>k?<td key={k}>{cell}</td>:<th key={k} scope="row">{cell}</th>)}</tr>)}</tbody></table></div>}
  </Section>)}
  <Section title={desk.faq} className="tint"><Faq items={c.faq}/></Section></main><SiteFooter config={siteConfig}/></>}
