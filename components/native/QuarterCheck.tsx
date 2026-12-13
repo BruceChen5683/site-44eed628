@@ -93,7 +93,7 @@ export default function QuarterCheck({t}:{t:UiStrings}){
     <p>{t.note}</p>
   </>}
   <Sources t={t}/>
-  {matched && <PrimaryAction className={!review?"print-link":""} data-shipsite-export="print" onClick={()=>window.print()}>{t.print}</PrimaryAction>}
+  {matched && <PrimaryAction className={!review?"print-link":""} data-shipsite-export="print" onClick={()=>{track('export',{format:'print'});window.print()}}>{t.print}</PrimaryAction>}
  </article>;
  return <div data-tool="quarter-check" data-capability="quarter-check" data-operation="quarter-check" data-tool-id="quarter-check"><ToolFrame label={t.quarter} state={result?'result':failure?'error':'idle'} error="rule_error" id="tool" input={form} result={output}/></div>;
 }
