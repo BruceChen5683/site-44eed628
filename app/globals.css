@@ -57,7 +57,7 @@ button,select,input[type=checkbox],summary{cursor:pointer}
 .ss-primary[aria-disabled=true]{background:#bad2c9;color:#24463b}.ss-primary[aria-disabled=true]:hover{background:#a2c2b6}.ss-primary[aria-disabled=true]:active{background:#7fae9c;color:#142e25}
 .picker{position:relative;width:100%;min-width:0}.picker svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}.picker select{display:block;width:100%;padding:8px 44px 8px 14px;min-height:48px;text-overflow:ellipsis}
 .ss-tool .scope .ss-fields{grid-template-columns:1fr 1fr}.scope .ss-field:last-child{grid-column:1/-1}
-.scope .ss-action .ss-primary:not([aria-disabled=true]),.answer .ss-primary{width:100%}
+.scope .ss-action .ss-primary,.answer .ss-primary{width:100%}
 .ss-field-label,legend{font-weight:700}
 .scene-detail{display:none}.answer{display:grid;align-content:start;gap:14px;background:var(--surface-alt);padding:24px;border-radius:8px}
 .references{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}

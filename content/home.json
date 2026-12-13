@@ -77,7 +77,7 @@
     {
       "id": "next-check",
       "title": "回到本期清单",
-      "body": "[核对本期材料](/#tool)"
+      "body": "选择税款所属期"
     }
   ],
   "schema": {
