@@ -45,6 +45,19 @@ async function events(db,{name,path,props},req,env){
 export async function api(req,env){
  const {pathname:path,origin}=new URL(req.url);
  if(req.headers.has('Origin')&&req.headers.get('Origin')!==origin)return fail('invalid_origin',403);
+ if(path==='/api/conversion-proof'){
+   if(req.method!=='GET')return fail('method_not_allowed',405);
+   const now=Date.now();
+   // Before the analytics migration runs there is no evidence to display.
+   const eventsReady=await env.DB.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shipsite_events'").first();
+   if(!eventsReady)return reply({usage:null});
+   const {count}=await env.DB.prepare(`SELECT COUNT(*) AS count FROM shipsite_events
+     WHERE occurred_at BETWEEN ? AND ? AND name='task_complete' AND path='/'
+     AND json_extract(props,'$.capability')='quarter-check'
+     AND json_extract(props,'$.test') IS NULL AND json_extract(props,'$.probe') IS NULL`)
+     .bind(new Date(now-7*86400000).toISOString(),new Date(now).toISOString()).first();
+   return reply({usage:count});
+ }
  if(path==='/api/_site/events'||path==='/api/_site/contact'){
  if(req.method!=='POST')return fail('method_not_allowed',405);
  if(Number(req.headers.get('content-length'))>16384)return fail('payload_too_large',413);

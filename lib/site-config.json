@@ -776,6 +776,9 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
+  "conversion": {
+    "proof": {"usage": "live", "testimonials": "off", "showcase": "off", "hidden_outputs": []}
+  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -845,6 +848,7 @@
     }
   ],
   "footerNote": "本站独立运营，与税务机关无隶属关系。准备清单不代替正式申报。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -853,7 +857,6 @@
       "live_payment_keys"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-36WR4HVTWS"
   }
