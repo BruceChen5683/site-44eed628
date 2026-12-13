@@ -47,14 +47,14 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "金税四期 中小商户报税助手｜清单依据与编审",
-      "description": "了解上海商户申报准备清单的取材、版本维护、结果生成和纠错办法。",
-      "index": false,
+      "title": "上海小规模纳税人季报新表适用期怎么核对？｜金税四期 中小商户报税助手",
+      "description": "核对上海小规模纳税人增值税季报新表适用期，看税款所属期而非填表日。用跨季度示例区分 2027 年一季度核实、二至四季度清单匹配和试点情形，附公告、解读与编审记录。",
+      "index": true,
       "canonical": "/about/",
       "navLabel": "清单依据",
       "role": "about",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/about/",
       "coverageMode": "inherited_template",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:dc11558c3f2f0ae0a7defd9a99008f5819d6bc929d2ec2830b03010ce6a3a19f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/contact/",
@@ -852,5 +852,8 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-36WR4HVTWS"
   }
 }
