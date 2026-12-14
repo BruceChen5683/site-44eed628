@@ -67,6 +67,7 @@ button,select,input[type=checkbox],summary{cursor:pointer}
 .restart{justify-self:start;text-decoration:underline;text-underline-offset:4px;min-height:40px;font-weight:700}.restart:hover{background:var(--surface-alt)}.restart:active{background:var(--background)}
 .ss-tool [role=alert]{color:#922129}.picker select:disabled,.inventory input:disabled,button:disabled{background:#dbe5e0;color:#41594f;cursor:not-allowed}
 .return a{display:inline-flex;justify-content:center;align-items:center;padding:14px 32px}
+.ss-hero-head h1 { font-size: var(--step-4); }
 @media (max-width:1050px){.scene-detail{display:block;font-size:15px;margin-top:6px}}
 @media(max-width:640px){.ss-tool .scope .ss-fields,.conditional{grid-template-columns:100%}.answer{padding:16px}.groups [data-group]{grid-template-columns:1fr;gap:4px}.brand{font-size:15px;gap:4px}.brand img{width:24px;height:24px}.conditional{gap:0}}
 @media print{body:has(#check-result) :is(header,footer,.skip,.ss-hero-intro,main>section:not(.ss-hero),.ss-tool-part:has(.scope),.answer .ss-action){display:none!important}body:has(#check-result),.answer,.groups [data-group]{background:white!important;color:black!important}.ss-tool-body[data-split]{display:block!important}.answer{break-inside:avoid}.references a:after{content:' ' attr(href);font-size:12px}.ss-hero-head h1{font-size:20px}}
@@ -88,3 +89,9 @@ main .ss-faq-item:hover,main .ss-faq-item[open]{background:var(--surface-alt)}
 .edit-scope {min-height:44px;color:inherit;background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .edit-scope:hover,.edit-scope:focus-visible {outline:2px solid currentColor;outline-offset:2px}
 .edit-scope:active {transform:translateY(2px)}
+
+main :is(p, li) { text-wrap: pretty; }
+main :is(.ss-lead, .ss-hero-lead) { text-wrap: balance; }
+main p:is(.ss-lead, .ss-hero-lead) { line-height: 1.55; }
+.check-table :is(th,td) { padding: var(--space-s); border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.check-table th { background: var(--surface-alt); }
