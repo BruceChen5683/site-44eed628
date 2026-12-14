@@ -1,3 +1,4 @@
+import {ArticleBody} from "./ArticleBody";
 import {siteConfig} from '@/lib/site-config';
 import {Section,Points} from '@/components/Layout';
 import {SiteHeader,SiteFooter} from '@/components/site/SiteChrome';
@@ -7,9 +8,8 @@ export default function AboutPage(){return <><SiteHeader config={siteConfig}/><m
  <Section level={1} title={c.h1} lead={c.heroText}/>
  {c.sections.map(s=>{
    const list = s.items ? sourceList(s.items) : undefined;
-   const stacked = s.id === 'period';
-   return <Section key={s.id} id={s.id} title={s.title} className={s.items?'tint':'white'} aside={stacked ? undefined : list}>
-     {s.body}{stacked && list}
+   return <Section key={s.id} id={s.id} title={s.title} className={s.items?'tint':'white'}>
+     <ArticleBody text={s.body}/>{list}
    </Section>;
  })}
  </article></main><SiteFooter config={siteConfig}/></>}

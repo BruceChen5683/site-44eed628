@@ -76,7 +76,6 @@ button,select,input[type=checkbox],summary{cursor:pointer}
 .ss-plans-wrap:has(input[value="month"]:checked) .offer [data-billing="year"],
 .ss-plans-wrap:has(input[value="year"]:checked) .offer [data-billing="month"]{display:none}
 .benefits{width:100%;text-align:left;background:white}.benefits td,.benefits th{padding:16px;min-width:8em;border-bottom:1px solid var(--line)}.benefits thead{background:var(--accent);color:white}
-@media(min-width:900px){.clause .ss-container{display:grid;grid-template-columns:1fr 2fr;align-items:baseline}.clause .ss-container>*{width:100%}}
 main .ss-faq, main .ss-faq-item, main .ss-plan {border:0}
 main .ss-faq {gap:var(--space-xs-s)}
 main .ss-faq-item {background:var(--surface);border-radius:var(--radius);padding-inline:var(--space-s)}
