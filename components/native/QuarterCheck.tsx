@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from 'react';
-import { Fields, Field, PrimaryAction, ToolFrame } from '@/components/Layout';
+import { Faq, Fields, Field, PrimaryAction, ToolFrame } from '@/components/Layout';
 import type { UiStrings } from '@/lib/ui-strings';
 import { track } from '@/lib/shipsite-events';
 
@@ -73,6 +73,7 @@ export default function QuarterCheck({t}:{t:UiStrings}){
     </select><Arrow/></div>
     {key==='scene' && values.scene && <p className="scene-detail">{label(key,values.scene)}</p>}
     {invalid && missing===key && <p role="alert">{t.missing}{t[key]}</p>}
+    {key==='scene' && <Faq items={[{question:t.sceneQuestion,answer:t.sceneAnswer}]}/>}
    </Field>)}</Fields>}
    {!review && <PrimaryAction data-jtbd-action="quarter-check" data-tool-run="quarter-check" data-action="run" aria-disabled={!!missing} onClick={start} hint={result?undefined:t.hint}>{failure?t.retry:missing?t.missing+t[missing]:result&&!matched?t.viewScope:t.check}</PrimaryAction>}
    {failure && <div role="alert">{t.error}<Sources t={t}/></div>}
