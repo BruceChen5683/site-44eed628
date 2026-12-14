@@ -777,7 +777,12 @@
   },
   "publicSalesAllowed": false,
   "conversion": {
-    "proof": {"usage": "live", "testimonials": "off", "showcase": "off", "hidden_outputs": []}
+    "proof": {
+      "usage": "live",
+      "testimonials": "off",
+      "showcase": "off",
+      "hidden_outputs": []
+    }
   },
   "runtimePrivacy": {
     "analytics": "aggregate",
@@ -859,5 +864,6 @@
   },
   "analyticsTags": {
     "ga4": "G-36WR4HVTWS"
-  }
+  },
+  "googleSiteVerification": "aRbCCCRt3cGhY9LgeoCn_bx07eAlM8jyFhjgNPHTFGc"
 }
