@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "金税四期 中小商户报税助手｜上海免费申报准备清单",
-      "description": "金税四期 中小商户报税助手提供上海小规模纳税人增值税及附加税费免费申报准备清单，分清缺项和疑项。",
+      "title": "上海小规模纳税人增值税季报清单预览（2027年第二至第四季度）｜金税四期、中小商户报税助手",
+      "description": "已确认适用新表、按季常规申报的上海小规模纳税人，可提前核对增值税及附加税费申报材料，分清哪些待补、哪些待确认。不用上传票据。其他所属期可查看不匹配原因和官方出处。",
       "index": true,
       "canonical": "/",
       "navLabel": "申报准备清单",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:f6c9a4c32f09dd0597172f91a27bc4b142fb788cc0e6ad8244106d2573e863a4",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-15"
     },
     {
       "path": "/about/",
