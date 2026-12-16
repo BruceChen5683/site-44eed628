@@ -20,9 +20,12 @@ async function events(db,{name,path,props},req,env){
  if(typeof name!=='string'||!/^(page_view|pageview|click|task_start|task_complete|task_error|cta_click|price_view|export|download|paywall_shown|first_paid_use|form_submit|tool_use)$/.test(name))return fail('invalid_event');
  const clean={};
  for(const [k,v] of Object.entries(props||{}))if(/^(retry|probe|test|operation|capability|tool|reason|code|error|offer|moment|variant|experiment|product|plan|where|format|target|action|tier|funnel|source|duration_ms)$/.test(k)&&(['number','boolean'].includes(typeof v)||typeof v==='string'&&/^[\w.:/-]{1,96}$/.test(v)))clean[k]=v;
+ if(req.headers.get('x-shipsite-probe')==='1'||req.headers.has('x-shipsite-qa-visit'))clean.probe=1;
  if(name==='page_view'&&props?.entrance===true){
    clean.entrance=true;
-   for(const key of ['referrer','utm_source']){
+   for(const key of ['referrer','utm_source','utm_medium','utm_campaign','utm_content']){
+     if(key.startsWith('utm_')&&key!=='utm_source'&&!clean.utm_source)continue;
+     if(key==='utm_content'&&!/^bl_[0-9a-f]{8}-[0-9a-f]{3}$/.test(props[key]))continue;
      const value=props[key];
      if(typeof value==='string'&&/^[a-z0-9._-]{1,120}$/i.test(value))clean[key]=value;
    }
@@ -44,7 +47,11 @@ async function events(db,{name,path,props},req,env){
 }
 export async function api(req,env){
  const {pathname:path,origin}=new URL(req.url);
- if(req.headers.has('Origin')&&req.headers.get('Origin')!==origin)return fail('invalid_origin',403);
+ // A privacy policy can redact Origin on a same-origin beacon. Fetch Metadata
+ // still identifies the initiating site without exposing a referrer.
+ const source=req.headers.get('Origin');
+ const localBeacon=path==='/api/_site/events'&&source==='null'&&req.headers.get('Sec-Fetch-Site')==='same-origin';
+ if(source!==null&&source!==origin&&!localBeacon)return fail('invalid_origin',403);
  if(path==='/api/conversion-proof'){
    if(req.method!=='GET')return fail('method_not_allowed',405);
    const now=Date.now();
