@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from 'react';
-import { Faq, Fields, Field, PrimaryAction, ToolFrame } from '@/components/Layout';
+import { Fields, Field, PrimaryAction, ToolFrame } from '@/components/Layout';
 import type { UiStrings } from '@/lib/ui-strings';
 import { track } from '@/lib/shipsite-events';
 
@@ -61,7 +61,7 @@ export default function QuarterCheck({t}:{t:UiStrings}){
  }
  const matched=result && !result.reasons.length;
  const groups=[['ready',t.ready,all.filter(k=>inventory[k]==='done')],['missing',t.missingItems,all.filter(k=>inventory[k]==='applies')],['pending',t.pending,all.filter(k=>inventory[k]==='unknown')],['excluded',t.excludedTitle,all.filter(k=>inventory[k]==='excluded')]] as const;
- const form=<div className="ss-stack gap-group scope">
+ const form=<div className="ss-stack scope">
   <h2 className="text-lead">{t.heading}</h2>
   {review && matched ? <div className="review-scope">
     <p>{label('region',values.region)}　{label('period',values.period)}</p>
@@ -73,7 +73,6 @@ export default function QuarterCheck({t}:{t:UiStrings}){
     </select><Arrow/></div>
     {key==='scene' && values.scene && <p className="scene-detail">{label(key,values.scene)}</p>}
     {invalid && missing===key && <p role="alert">{t.missing}{t[key]}</p>}
-    {key==='scene' && <Faq items={[{question:t.sceneQuestion,answer:t.sceneAnswer}]}/>}
    </Field>)}</Fields>}
    {!review && <PrimaryAction data-jtbd-action="quarter-check" data-tool-run="quarter-check" data-action="run" aria-disabled={!!missing} onClick={start} hint={result?undefined:t.hint}>{failure?t.retry:missing?t.missing+t[missing]:result&&!matched?t.viewScope:t.check}</PrimaryAction>}
    {failure && <div role="alert">{t.error}<Sources t={t}/></div>}
